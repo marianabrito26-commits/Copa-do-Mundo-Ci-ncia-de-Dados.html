@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Aplicação Financeira</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f4f6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0074da;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box; /* Garante que o padding não quebre a largura */
+    }
+    button {
+      background-color: #0074da;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background-color: #0859a1;
+    }
+    .saldo {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 6px 0;
+      border-bottom: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body> 
+
+  <header>
+    <h1>Controle de Contas</h1>
+  </header>
+
+  <div class="container">
+    <h3>Adicionar transação</h3>
+    <input type="text" id="descricao" placeholder="Descrição">
+    <input type="number" id="valor" placeholder="Valor (ex: 100 ou -50)">
+    <button onclick="adicionarTransacao()">Adicionar</button>
+
+    <h3>Transações</h3>
+    <ul id="lista-transacoes"></ul>
+    
+    <div class="saldo" id="saldo-total">Saldo: R$ 0,00</div>
+  </div>
+
+  <script>
+    // Inicializa a lista de transações vazia
+    const transacoes = []; 
+
+    function adicionarTransacao() {
+      // Captura os elementos do DOM
+      const inputDescricao = document.getElementById('descricao');
+      const inputValor = document.getElementById('valor');
+      
+      const descricao = inputDescricao.value.trim();
+      const valor = Number(inputValor.value);
+
+      // Validação simples para garantir que os campos não estão vazios
+      if (descricao === "" || isNaN(valor) || valor === 0) {
+        alert("Por favor, preencha a descrição e um valor válido!");
+        return;
+      }
+
+      // Adiciona a nova transação ao array
+      transacoes.push({ descricao: descricao, valor: valor });
+
+      // Atualiza a interface gráfica
+      atualizarTela();
+
+      // Limpa os campos de entrada
+      inputDescricao.value = "";
+      inputValor.value = "";
+    }
+
+    function atualizarTela() {
+      const lista = document.getElementById('lista-transacoes');
+      const saldoTotal = document.getElementById('saldo-total');
+      
+      // Limpa a lista visual antes de recriá-la
+      lista.innerHTML = "";
+      let saldo = 0;
+
+      // Percorre o array de transações
+      transacoes.forEach(t => {
+        const item = document.createElement('li');
+        
+        // Define o texto formatado (ex: Salário: R$ 1500.00)
+        item.textContent = `${t.descricao}: R$ ${t.valor.toFixed(2)}`;
+        lista.appendChild(item);
+        
+        // Soma o valor ao saldo total
+        saldo += t.valor;
+      });
+
+      // Atualiza o texto do saldo na tela
+      saldoTotal.textContent = `Saldo: R$ ${saldo.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
